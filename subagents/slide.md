@@ -98,7 +98,7 @@ Box-Agent 的 Slide 子 Agent 不申请 bash，不运行或调试 `render.py` / 
 - 氛围、隐喻、故事画面 → 生成图或位图；
 - 数据 → ECharts；
 - 大型流程、架构、机制、关系 → Canvas 几何 + HTML 标签，或图片 + HTML 标注；Canvas 只画这类有明确信息关系的结构图，不画背景装饰；
-- SVG → icon、logo、箭头、标记和小装饰。
+- SVG → icon、logo、箭头、标记，以及序号 / 功能点的局部装饰（见 design-rules §2.1）。
 
 数据页在动手前读取 `references/design-rules.md` §4，并使用 Deck 已准备的 `../assets/vendor/echarts.min.js`。不得猜测不存在的本地路径，也不得用服务端渲染兜底代替可携带交付。
 
@@ -108,7 +108,7 @@ Box-Agent 的 Slide 子 Agent 不申请 bash，不运行或调试 `render.py` / 
 
 计划要求主体透明时，只能引用 Image 已验收并回填的 `*-cutout.png`。不得在 Slide 阶段自行抠图，也不得用 CSS `mask`、`mix-blend-mode`、`multiply`、白底遮盖或同色背景伪装透明；透明资产缺失时返回 `blocked`，不要把普通 RGB 图塞进透明元素槽位。
 
-Canvas 必须显式设置内部/CSS 尺寸并按 DPR 缩放，从 token 取色，几何与 HTML 标签共享坐标，等待字体就绪后一次绘制最终态。Canvas 只画有明确信息关系的结构图，不得用来画背景装饰（见 design-rules §6）；缺氛围图时按计划降级，不要靠自绘装饰补位。默认不新建半屏/全屏 SVG；只有小元素、用户提供的准确矢量或明确矢量交付需求例外。
+Canvas 必须显式设置内部/CSS 尺寸并按 DPR 缩放，从 token 取色，几何与 HTML 标签共享坐标，等待字体就绪后一次绘制最终态。Canvas 只画有明确信息关系的结构图，不得用来画背景装饰（见 design-rules §6）；缺氛围图时按计划降级，不要靠自绘装饰补位。默认不新建半屏/全屏 SVG；序号 / 功能点的局部装饰按设计规则主动使用，不因此受限。
 
 ## 6. 质量门
 

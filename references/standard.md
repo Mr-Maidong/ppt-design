@@ -158,7 +158,7 @@ present.html                必交付产物（整册播放器）
 4. **功能页不是界面原型**：不得把源产品页的 tab、筛选 / 搜索 / 重置、分页、表头、列表行、工具栏、抽屉等界面家具搬上屏，也不把多个 KPI、图表、排行榜拼成 dashboard；先提炼 2–4 条功能论点，只保留 1 个代表性局部或主视觉。界面字段不是功能清单，要转写成“能做什么、联动什么、得到什么”。
 5. 普通页用 `.slide-title`、`.slide-body`、`.slide-footer`；封面 `.slide--cover`；结尾 `.slide--cover.slide--closing`；章节页 `.slide.slide--cover.slide--section`；满铺页 `.slide--bleed`。不要自造 `.slide--divider` / `.slide--transition`。视频/章节/结尾不套普通页页脚家具。页面根使用 `base.css` 的 `.slide` 固定骨架（`--canvas-w/--canvas-h`）。
 6. 字号：听众正文 ≥20px，注释/来源/辅助说明 ≥18px；token 更大时听 token。放不下先减少卡片数、删重复屏显文字、调层级，确需拆页返回 Story；不缩字、不用 `overflow:hidden` 藏内容。正文、说明句、卡片描述的 `line-height` ≥1.5；不得用 1.2–1.3 的紧行距硬塞。
-7. 图表用本 deck 的 `assets/vendor/echarts.min.js`（deck.py 已准备），数据必须按逐页计划映射，不伪造图表。大型流程/架构/机制/关系用 Canvas 几何 + HTML 文字层（显式内部尺寸与 DPR 缩放，从 CSS token 取色，等字体就绪后绘制），SVG 只做小元素；不用大型 SVG 冒充主视觉。Canvas 只用于这类有明确信息关系的结构图，不用于氛围、纹理或装饰背景。**PPTX 导出时 ECharts 和 Canvas 一律作为渲染后的图片嵌入，不转成 native chart；HTML 源页保留原图表实现。**
+7. 图表用本 deck 的 `assets/vendor/echarts.min.js`（deck.py 已准备），数据必须按逐页计划映射，不伪造图表。大型流程/架构/机制/关系用 Canvas 几何 + HTML 文字层（显式内部尺寸与 DPR 缩放，从 CSS token 取色，等字体就绪后绘制），SVG 做小元素及序号 / 功能点的局部装饰（见 design-rules §2.1）；不用大型 SVG 冒充主视觉。Canvas 只用于这类有明确信息关系的结构图，不用于氛围、纹理或装饰背景。**PPTX 导出时 ECharts 和 Canvas 一律作为渲染后的图片嵌入，不转成 native chart；HTML 源页保留原图表实现。**
 8. 写完后批量渲染（一次尽量复用同一个 Chromium；不要用管道或后接 `echo` 掩盖非零退出码）：
 
    ```bash
@@ -218,7 +218,7 @@ present.html                必交付产物（整册播放器）
 ## 9. 硬红线
 
 - 图表用 ECharts，不用假图或生成图伪造数据；AI 生成图（如宿主提供）不承载需精确呈现的文字，文字放 HTML 层；生成图不得冒充真实主体/证据或伪造项目现场。
-- SVG 只做小元素，不做大型结构图/主视觉；大型机制用 Canvas + HTML 标签或真实图片 + HTML 标注。
+- SVG 做 icon、局部装饰与序号 / 功能点增色，不做大型结构图 / 主视觉；大型机制用 Canvas + HTML 标签或真实图片 + HTML 标注。
 - `slides/` 只保留正式 `slide_NN.html`，不放备份或临时页；`renders/` 的正式 PNG 由 `render.py` 生成。
 - 页面固定骨架、页脚安全区、最小字号、对比度与无溢出是硬门；正文 <20px 或注释/来源 <18px 必须重排。
 - 内部规划标签、来源路径、证据编号、制作状态、无听众价值的伪元数据不得上屏。
