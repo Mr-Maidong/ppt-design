@@ -70,7 +70,7 @@ present.html                必交付产物（整册播放器）
 2. 锁定 `scene_register`（庄重汇报 / 编辑叙事 / 产品发布 / 教学解释 / 文化体验等）和一个明确主风格；必须说明“为什么适合这个受众、场合与内容”，不把多个风格拼成折中套餐。
 3. 在 `plan/design-brief.md#Style Lock` 写清：
    - scene / scene_register 与选择理由；primary_style；supporting_craft（最多一种）；visual_thesis / signature_visual；
-   - palette / typography / numeric_voice；
+   - palette（写清色彩故事与主色 / 中性色 / 强调色；若用拼色或撞色，再写色对、各自语义角色、面积比例和适用页）/ typography / numeric_voice；
    - image_language / image_opportunity_map / composition_grammar；
    - background_system：先确定克制秩序还是氛围表达，再定义贯穿内容页的 `base_canvas_family` 与 `visual_state_range`（明度、色场、环境光、肌理、图片占比、信息密度、构图方向、章节状态），每种状态写清叙事用途、适用页面与 `enter_from / exit_to`；
    - motif_role：主题母题在哪些页是主视觉、哪些页次要线索、哪些页缺席；同一装饰母题不得承担封面、章节页和多数内容页的主要视觉；
