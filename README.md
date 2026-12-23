@@ -19,7 +19,7 @@ bash scripts/bootstrap.sh  # 仅首次使用或 check.sh 提示环境未就绪�
 
 ## 使用
 
-在 DSH 中直接说明要制作或美化 PPT，例如「用 ppt-design 做一份产品介绍 PPT」。技能会按 Entry → Story → Standard 的顺序执行，需要确认的节点会向你提问。
+在 DSH 中直接说明要制作或美化 PPT，例如「用 ppt-design 做一份产品介绍 PPT」。技能会按 Entry → Story → Standard 的顺序执行；需要确认的节点会向你提问，具备生图能力时还会询问 AI 生图尺度（少量点题 / 关键页主视觉 / 全册氛围 / 不用 AI 图）。
 
 ## 目录
 

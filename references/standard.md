@@ -82,11 +82,11 @@ present.html                必交付产物（整册播放器）
 
 **DSH 图片规则：**
 
-- 先按 `references/image-generation.md` 确认生图工具（当前 DSH 为 `image2_generate` / `image2_edit`）与当前 profile 的接口、模型、密钥确实可用；工具未暴露、未配置或模型不可用都按不可用处理，并写入能力状态。
-- 位图机会的 `image_opportunity` 可用 `real_required` / `generated_ok` / `none` / `chart_only` / `canvas_only` / `typography_only`。只有具备生图能力、用户未禁用 AI 图且 `outline.md` 已写生图位时，才可为 `generated_ok`；真实主体/证据必须规划为 `real_required`，否则用 `none` / `chart_only` 等真正成立的非位图表达。
+- 先按 `references/image-generation.md` 确认生图工具（当前 DSH 为 `image2_generate` / `image2_edit`）与当前 profile 的接口、模型、密钥确实可用；工具未暴露、未配置或模型不可用都按不可用处理，并写入能力状态。同时读取 `task_pack.choices.image_scale`：生图可用且用户未禁用 AI 图时应已在 Story 前问清并记录；没有记录的，先回到 Story 按 `references/image-generation.md` §2 补问。
+- 位图机会的 `image_opportunity` 可用 `real_required` / `generated_ok` / `none` / `chart_only` / `canvas_only` / `typography_only`。只有具备生图能力、用户未禁用 AI 图、`task_pack.choices.image_scale` 覆盖且 `outline.md` 已写生图位时，才可为 `generated_ok`；真实主体/证据必须规划为 `real_required`，否则用 `none` / `chart_only` 等真正成立的非位图表达。
 - 具名真实人物、地点、产品、软件界面、案例有官方或可信实拍时优先真实检索；不得用假图或占位图冒充。检索不到时改用可信的排印/Canvas/图表重构，并在计划中写清原因。
-- 封面、章节页与结尾页应有主视觉或主题母题背景，但无位图时可用强排印、色彩场、几何、Canvas 母题完成，不退回无职责空白或空卡片墙。
-- 生成/氛围类图片可用时按 `references/image-generation.md` 生成、核对并登记 `origin=generated`；不可用时用主题相关的环境光、主题肌理（等高线、网格、纸纹等）、局部色场、几何构图或排印承担；不要继续照着“必须有生成图”的旧判据去调用不存在的工具。
+- 封面、章节页与结尾页应有主视觉或主题氛围背景。需要氛围、纹理、装饰性背景时，在用户确认的 `image_scale` 内优先生成；实在无位图时用强排印、简单色场或几何构图完成，不用 Canvas 手绘装饰母题，也不退回无职责空白或空卡片墙。
+- 生成/氛围类图片可用时按 `references/image-generation.md` 生成、核对并登记 `origin=generated`；不可用时用用户素材、真实图片、排印或简单 CSS 色场承担，不再用 Canvas/JS 手绘环境光、等高线、网格、纸纹等装饰背景；不要继续照着“必须有生成图”的旧判据去调用不存在的工具。
 - `plan/image-strategy.json` 必须实际落盘：有位图机会写 `status: images_required`、`visible_subject_scan_complete: true`、`image_opportunity_pages`（页、asset_id、机会、presentation、subject、value、crop_contract）；整册无位图写 `status: bitmap_exception`、`visible_subject_scan_complete: true`、覆盖全部页的 `reviewed_pages`、不少于 20 字的 `exception_reason` 和 `exception_basis`（`user_explicit` / `pure_typography` / `pure_chart` / `wireframe` / `accuracy_critical` 之一）。
 
 ## 5. 阶段 3：全局规划与字体前置
@@ -158,7 +158,7 @@ present.html                必交付产物（整册播放器）
 4. **功能页不是界面原型**：不得把源产品页的 tab、筛选 / 搜索 / 重置、分页、表头、列表行、工具栏、抽屉等界面家具搬上屏，也不把多个 KPI、图表、排行榜拼成 dashboard；先提炼 2–4 条功能论点，只保留 1 个代表性局部或主视觉。界面字段不是功能清单，要转写成“能做什么、联动什么、得到什么”。
 5. 普通页用 `.slide-title`、`.slide-body`、`.slide-footer`；封面 `.slide--cover`；结尾 `.slide--cover.slide--closing`；章节页 `.slide.slide--cover.slide--section`；满铺页 `.slide--bleed`。不要自造 `.slide--divider` / `.slide--transition`。视频/章节/结尾不套普通页页脚家具。页面根使用 `base.css` 的 `.slide` 固定骨架（`--canvas-w/--canvas-h`）。
 6. 字号：听众正文 ≥20px，注释/来源/辅助说明 ≥18px；token 更大时听 token。放不下先减少卡片数、删重复屏显文字、调层级，确需拆页返回 Story；不缩字、不用 `overflow:hidden` 藏内容。正文、说明句、卡片描述的 `line-height` ≥1.5；不得用 1.2–1.3 的紧行距硬塞。
-7. 图表用本 deck 的 `assets/vendor/echarts.min.js`（deck.py 已准备），数据必须按逐页计划映射，不伪造图表。大型流程/架构/机制/关系用 Canvas 几何 + HTML 文字层（显式内部尺寸与 DPR 缩放，从 CSS token 取色，等字体就绪后绘制），SVG 只做小元素；不用大型 SVG 冒充主视觉。**PPTX 导出时 ECharts 和 Canvas 一律作为渲染后的图片嵌入，不转成 native chart；HTML 源页保留原图表实现。**
+7. 图表用本 deck 的 `assets/vendor/echarts.min.js`（deck.py 已准备），数据必须按逐页计划映射，不伪造图表。大型流程/架构/机制/关系用 Canvas 几何 + HTML 文字层（显式内部尺寸与 DPR 缩放，从 CSS token 取色，等字体就绪后绘制），SVG 只做小元素；不用大型 SVG 冒充主视觉。Canvas 只用于这类有明确信息关系的结构图，不用于氛围、纹理或装饰背景。**PPTX 导出时 ECharts 和 Canvas 一律作为渲染后的图片嵌入，不转成 native chart；HTML 源页保留原图表实现。**
 8. 写完后批量渲染（一次尽量复用同一个 Chromium；不要用管道或后接 `echo` 掩盖非零退出码）：
 
    ```bash

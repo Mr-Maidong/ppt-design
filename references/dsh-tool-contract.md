@@ -53,7 +53,7 @@
    ```
 
    `fetch_image.py` 只校验并保存（拒绝非图片内容、限制大小），不自动登记 catalog。下载后必须用 `read_image` 看候选、检查比例/主体/水印/身份，再用 `asset-review --group-id <g> --ready <id>` 写回 `ready`。不得下载后未经查看就标 ready。不得把图片直链写进 HTML（no hotlink、no 占位图）。
-3. **生成图**：仅当页面计划为 `image_opportunity: generated_ok`、大纲已有生图位、用户未禁用 AI 图且当前 `image2_generate` / `image2_edit`（或同类工具）与配置确实可用时，按 `references/image-generation.md` 生成并落盘到 `assets/`：
+3. **生成图**：仅当页面计划为 `image_opportunity: generated_ok`、大纲已有生图位、用户未禁用 AI 图、`task_pack.choices.image_scale` 覆盖该位置且当前 `image2_generate` / `image2_edit`（或同类工具）与配置确实可用时，按 `references/image-generation.md` 生成并落盘到 `assets/`：
 
    ```bash
    # 生成后把返回的文件登记为 generated（模型与最终提示词一并写入 catalog）
@@ -65,7 +65,7 @@
    ```
 
    先用 `read_image` 看生成结果，检查主体、比例、边缘、文字与水印；通过后 `asset-contact` / `asset-review` 标 `ready`。生成失败、工具或配置不可用时，按第 4 条降级；不得将生成图登记成 downloaded / attachment。
-4. **无生成能力或没有合格真实图**：不调用也不伪造生图。改用 `canvas_only` / `typography_only` / `chart_only` / `none` 表达，同步更新 `plan/slide_NN.md`、`plan/image-strategy.json`、`design-brief.md` 并重新通过 `prepare`。不要在页面留下空图框、"待生成"或破图。
+4. **无生成能力、生图尺度不覆盖或没有合格真实图**：不调用也不伪造生图。改用 `canvas_only` / `typography_only` / `chart_only` / `none` 表达（Canvas 只用于信息关系结构图，不得手绘背景装饰），同步更新 `plan/slide_NN.md`、`plan/image-strategy.json`、`design-brief.md` 并重新通过 `prepare`。不要在页面留下空图框、"待生成"或破图。
 5. `assets/catalog.json` 是素材真相源：保留 `path`、`origin`、`source_url`、`source_path`、`prompt`/`generator_model`（如适用）、`parent_asset`、`material_asset_type`、`status`、`asset_id`、`group_id`。不手工伪造状态或来源。
 6. 图片工作在 DSH 中没有独立 Image Worker，由主 Agent 按 `subagents/image.md` 执行（或按同文件说明委派）。候选、被替换与废弃素材不算正式素材；Slide 只引用 catalog 中 `ready` 且已回填逐页计划的 `asset_id → 实际路径 + crop_contract`。
 

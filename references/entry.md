@@ -13,13 +13,16 @@ Entry 只负责：识别任务、建立唯一任务目录、写任务包与材�
 - 交付格式：默认 `static_html` + PPTX；只有用户明确说“只要 HTML/不要 PPTX”时才把 `static_postprocess` 写为 `[]`；
 - 页面尺寸：默认 1600×900；用户指定像素尺寸时记录并在 init 时传入。
 
-**三个选择（Entry 给默认值，不阻塞追问）：**
+**任务选择（Entry 给默认值，不阻塞追问；生图尺度除外）：**
 
 | 选择 | 取值 | 默认与说明 |
 | --- | --- | --- |
 | `execution_depth` | `standard` / `draft` | 默认 `standard`：Story 前做至少一次定向外部检索，Story 后确认大纲。用户明确要“草稿/先出方向”时可 `draft`：跳过外部检索与大纲确认。不提供 `deep`。 |
 | `choices.output` | `static_html` | 固定；`ppt_mode` 写 `standard`。不提供动态/dazzle。 |
 | `design_richness` | `restrained` / `rich` / `high_creative` | 默认 `rich`；政企、学术、法务等克制场景可选 `restrained`，发布会/品牌创意可选 `high_creative`。用户明确指定时采用。 |
+| `image_scale` | `minimal` / `key_pages` / `ambient` / `off` | 只有生图能力可用且用户未禁用 AI 图时才需询问：Story 开始前按 `references/image-generation.md` §2 用 `ask_user_question` 问清并把选择写入 `task_pack.choices.image_scale`。用户原话已给尺度就直接采用；跳过或授权你决定时默认 `key_pages`；用户禁用时写 `off`。 |
+
+无生图能力时不要问，也不写生图位；能力状态照常写入 `state.capabilities`。
 
 用户明确禁止联网或要求只用给定材料时，不检索，写 `state.research.skipped_reason = "user_forbidden"`，并在 `info_pack.document_digest.open_questions` 里写清事实覆盖限制。
 
@@ -63,6 +66,7 @@ QA 临时文件（只为看图检查的缩略图、裁片）不入库；正式�
     "execution_depth": "standard",
     "output": "static_html",
     "design_richness": "rich",
+    "image_scale": "key_pages",
     "static_postprocess": ["pptx"]
   },
   "state": {
@@ -150,7 +154,7 @@ Draft 模式默认跳过外部检索，写 `required=false`、`executor=null`、
 把同一绝对 `<DECK_DIR>` 交给 Story（开始前读 `references/story.md`）。Story 完成后：
 
 1. 重新读取磁盘上的 `<DECK_DIR>/outline.md`，确认页数、页序和摘要。
-2. 若是 `standard` 且用户没有明确要求跳过确认：展示一行叙事概括和 `outline.md` 绝对路径，调用 `ask_user_question`：
+2. 若是 `standard` 且用户没有明确要求跳过确认：展示一行叙事概括、已确认的 `choices.image_scale` 和 `outline.md` 绝对路径，调用 `ask_user_question`。若 `choices.image_scale` 尚未确认且生图可用、用户未禁用 AI 图，先按 `references/image-generation.md` §2 补问并写回，再确认大纲：
    - 问题：“是否按此大纲继续制作？”
    - 选项：“按此大纲继续（推荐）”（沿用当前大纲制作）、“需要修改”（先改大纲）。
    用户选择修改或填写意见时，回到 Story 更新同一份 `outline.md` 并再次展示确认；只有选择“需要修改”但没给意见时，问清具体修改点再改。大纲实质变化后必须重新确认。
