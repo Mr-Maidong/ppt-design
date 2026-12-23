@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Wrapper: run a Node script with the DSH ppt-design runtime environment.
+set -euo pipefail
+RUNTIME_HOME="${DSH_PPT_HOME:-$HOME/.cache/dsh-ppt}"
+ENV_FILE="$RUNTIME_HOME/runtime.env"
+if [ -f "$ENV_FILE" ]; then
+  set -a; . "$ENV_FILE"; set +a
+fi
+NODE_BIN="${DSH_PPT_NODE:-}"
+if [ -z "$NODE_BIN" ] || [ ! -x "$NODE_BIN" ]; then
+  NODE_BIN="$(command -v node 2>/dev/null || true)"
+fi
+if [ -z "$NODE_BIN" ]; then
+  for c in /opt/homebrew/bin/node /usr/local/bin/node "$HOME"/.nvm/versions/node/*/bin/node; do
+    if [ -x "$c" ]; then NODE_BIN="$c"; fi
+  done
+fi
+if [ -z "$NODE_BIN" ] || [ ! -x "$NODE_BIN" ]; then
+  echo "node not found; install Node.js or set DSH_PPT_NODE" >&2
+  exit 127
+fi
+export DSH_PPT_PYTHON="${DSH_PPT_PYTHON:-$RUNTIME_HOME/venv/bin/python}"
+export BOX_AGENT_PYTHON="${BOX_AGENT_PYTHON:-$DSH_PPT_PYTHON}"
+exec "$NODE_BIN" "$@"
